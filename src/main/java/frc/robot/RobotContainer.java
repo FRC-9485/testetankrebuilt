@@ -20,7 +20,6 @@ class RobotContainer {
         shooter = new Shooter(shooterIO);
     }
 
-
     public Shooter getShooterInstance() {
         return shooter;
     }

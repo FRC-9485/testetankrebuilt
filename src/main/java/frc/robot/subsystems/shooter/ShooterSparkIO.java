@@ -10,17 +10,30 @@ import frc.lib.motors.rev.SparkFlexMotor;
 import frc.lib.motors.rev.SparkMaxMotor;
 
 public class ShooterSparkIO implements ShooterIO {
-    private final SparkFlexMotor shooter = new SparkFlexMotor(kShotCanID, "Shooter");
+    private final SparkMaxMotor backspin = new SparkMaxMotor(kBackspinID, "Backspin");
     private final SparkMaxMotor conveyor = new SparkMaxMotor(kConveyorCanID, "Conveyor");
+    private final SparkFlexMotor flywheel = new SparkFlexMotor(kFlywheelCanID, "Flywheel");
 
-    public ShooterSparkIO() {
-        shooter.setClosedLoopControlConstants(kShotConsts);
+    public ShooterSparkIO() {        
+        flywheel.setInverted(kFlywheelInverted);
+        flywheel.setIdleMode(kFlywheelIdleMode);
+        flywheel.setCurrentLimit(kFlywheelMaxCurrent);
+        flywheel.setClosedLoopControlConstants(kFlywheelConsts);
+
+        backspin.setInverted(kBackspinInverted);
+        backspin.setIdleMode(kBackspinIdleMode);
+        backspin.setCurrentLimit(kBackspinMaxCurrent);
+        backspin.setClosedLoopControlConstants(kBackspinConsts);
+
+        conveyor.setInverted(kConveyorInverted);
+        conveyor.setIdleMode(kConveyorIdleMode);
+        conveyor.setCurrentLimit(kConveyorMaxCurrent);
         conveyor.setClosedLoopControlConstants(kConveyorConsts);
     }
 
     @Override
-    public void setDesiredShotRPM(AngularVelocity rpm) {
-        shooter.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+    public void setDesiredFlywheelRPM(AngularVelocity rpm) {
+        flywheel.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
     }
 
     @Override
@@ -29,10 +42,17 @@ public class ShooterSparkIO implements ShooterIO {
     }
 
     @Override
+    public void setDesiredBackspinRPM(AngularVelocity rpm) {
+        backspin.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+    }
+
+    @Override
     public void updateInputs(ShooterInputsAutoLogged inputs) {
-        inputs.shotAtSetpoint = shooter.atSetpoint();
+        inputs.flywheelAtSetpoint = flywheel.atSetpoint();
+        inputs.backspinAtSetpoint = backspin.atSetpoint();
         inputs.conveyorAtSetpoint = conveyor.atSetpoint();
-        inputs.currentShotRPM = RPM.of(shooter.getRPM());
+        inputs.currentFlyheelRPM = RPM.of(flywheel.getRPM());
+        inputs.currentBackspinRPM = RPM.of(backspin.getRPM());
         inputs.currentConveyorSpeed = RPM.of(conveyor.getRPM());
     }
 }
