@@ -1,12 +1,49 @@
-// package frc.robot.subsystems.drive;
+package frc.robot.subsystems.drive;
 
-// import edu.wpi.first.wpilibj2.command.SubsystemBase;
-// import frc.robot.subsystems.drive.tankDriveIO.TankIOinputs;
+import static frc.robot.subsystems.drive.TankDriveConstants.kFastGearRatio;
+import static frc.robot.subsystems.drive.TankDriveConstants.kNormalGearRatio;
+import static frc.robot.subsystems.drive.TankDriveConstants.kSlowGearRatio;
 
-// public class TankDrive extends SubsystemBase{
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-//     private final tankDriveIO io;
-//     private final TankIOinputs inputs;
+public class TankDrive extends SubsystemBase {
+    private final TankDriveIO io;
+    private final TankIOinputsAutoLogged inputs;
 
-//     public TankDrive(T)
-// }
+    public TankDrive(TankDriveIO io) {
+        this.io = io;
+        inputs = new TankIOinputsAutoLogged();
+    }
+
+    @Override
+    public void periodic() {
+        io.updateInputs(inputs);
+    }
+
+    public Command drive(double leftY, double rightX, boolean useSlowGear, boolean useFastGear) {
+        return run(() -> {
+            double totalY = leftY;
+            double totalX = rightX;
+
+            if (useSlowGear && useFastGear || !useSlowGear && !useFastGear) {
+                totalX *= kNormalGearRatio;
+                totalY *= kNormalGearRatio;
+            } else if (useSlowGear) {
+                totalX *= kSlowGearRatio;
+                totalY *= kSlowGearRatio;
+            } else if (useFastGear) {
+                totalX *= kFastGearRatio;
+                totalY *= kFastGearRatio;
+            }
+
+            io.driveRobot(totalY, totalX);
+        });
+    }
+
+    public Command stop() {
+        return run(() -> {
+            io.driveRobot(0, 0);
+        });
+    }
+}

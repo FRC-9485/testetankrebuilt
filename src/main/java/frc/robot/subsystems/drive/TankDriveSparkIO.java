@@ -6,7 +6,7 @@ import static edu.wpi.first.units.Units.RPM;
 import static frc.robot.subsystems.drive.TankDriveConstants.*;
 import frc.lib.motors.rev.SparkMaxMotor;
 
-public class TankDriveIOSparkMax implements TankDriveIO{
+public class TankDriveSparkIO implements TankDriveIO{
 
     private final SparkMaxMotor rightFollower = new SparkMaxMotor(kRightFollower, "Right Up Motor");
     private final SparkMaxMotor leftFollower = new SparkMaxMotor(kLeftFollower, "Left Up Motor");
@@ -15,7 +15,7 @@ public class TankDriveIOSparkMax implements TankDriveIO{
 
     private final DifferentialDrive differentialDrive;
 
-    public TankDriveIOSparkMax(){
+    public TankDriveSparkIO(){
         this.leftLead.setInverted(leftIsInverted);
         this.leftLead.setCurrentLimit(kCurrentLimit);
         this.leftLead.burnFlash();
@@ -36,8 +36,8 @@ public class TankDriveIOSparkMax implements TankDriveIO{
     }
 
     @Override
-    public void driveRobot(double runSpeed, double rotationSpeed) {
-        this.differentialDrive.tankDrive(runSpeed, rotationSpeed);
+    public void driveRobot(double driveSpeed, double rotationSpeed) {
+        this.differentialDrive.tankDrive(driveSpeed, rotationSpeed);
     }
 
     @Override
