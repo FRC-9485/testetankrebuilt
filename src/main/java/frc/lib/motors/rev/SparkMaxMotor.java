@@ -9,8 +9,6 @@ import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 import static frc.lib.motors.rev.SparkConstants.*;
 
-
-
 import java.util.function.Supplier;
 
 import org.littletonrobotics.junction.Logger;
@@ -32,7 +30,6 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
-import frc.lib.motors.rev.io.SparkInputsAutoLogged;
 import frc.lib.utils.TunableControls.ControlConstants;
 
 public class SparkMaxMotor implements SparkIO {

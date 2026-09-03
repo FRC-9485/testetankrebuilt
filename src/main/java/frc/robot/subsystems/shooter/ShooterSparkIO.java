@@ -14,21 +14,24 @@ public class ShooterSparkIO implements ShooterIO {
     private final SparkMaxMotor conveyor = new SparkMaxMotor(kConveyorCanID, "Conveyor");
     private final SparkFlexMotor flywheel = new SparkFlexMotor(kFlywheelCanID, "Flywheel");
 
-    public ShooterSparkIO() {        
+    public ShooterSparkIO() {
         flywheel.setInverted(kFlywheelInverted);
         flywheel.setIdleMode(kFlywheelIdleMode);
         flywheel.setCurrentLimit(kFlywheelMaxCurrent);
         flywheel.setClosedLoopControlConstants(kFlywheelConsts);
+        flywheel.burnFlash();
 
         backspin.setInverted(kBackspinInverted);
         backspin.setIdleMode(kBackspinIdleMode);
         backspin.setCurrentLimit(kBackspinMaxCurrent);
         backspin.setClosedLoopControlConstants(kBackspinConsts);
+        backspin.burnFlash();
 
         conveyor.setInverted(kConveyorInverted);
         conveyor.setIdleMode(kConveyorIdleMode);
         conveyor.setCurrentLimit(kConveyorMaxCurrent);
         conveyor.setClosedLoopControlConstants(kConveyorConsts);
+        conveyor.burnFlash();
     }
 
     @Override

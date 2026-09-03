@@ -1,5 +1,5 @@
-package frc.lib.motors.joysticks;
+package frc.lib.joysticks;
 
 public class XboxDriver implements Joystick {
-    
+
 }

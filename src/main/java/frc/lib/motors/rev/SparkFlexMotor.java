@@ -30,7 +30,6 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Timer;
-import frc.lib.motors.rev.io.SparkInputsAutoLogged;
 import frc.lib.utils.TunableControls.ControlConstants;
 
 public class SparkFlexMotor implements SparkIO {
