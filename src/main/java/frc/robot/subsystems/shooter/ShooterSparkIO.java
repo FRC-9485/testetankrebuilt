@@ -3,7 +3,6 @@ package frc.robot.subsystems.shooter;
 import static edu.wpi.first.units.Units.RPM;
 import static frc.robot.subsystems.shooter.ShooterConstants.*;
 
-import com.revrobotics.spark.SparkBase.ControlType;
 
 import edu.wpi.first.units.measure.AngularVelocity;
 import frc.lib.motors.rev.SparkFlexMotor;
@@ -36,17 +35,20 @@ public class ShooterSparkIO implements ShooterIO {
 
     @Override
     public void setDesiredFlywheelRPM(AngularVelocity rpm) {
-        flywheel.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        // flywheel.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        flywheel.setSpeed(rpm.in(RPM));
     }
 
     @Override
     public void setDesiredConveyorRPM(AngularVelocity rpm) {
-        conveyor.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        // conveyor.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        conveyor.setSpeed(rpm.in(RPM));
     }
 
     @Override
     public void setDesiredBackspinRPM(AngularVelocity rpm) {
-        backspin.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        // backspin.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        backspin.setSpeed(rpm.in(RPM));
     }
 
     @Override

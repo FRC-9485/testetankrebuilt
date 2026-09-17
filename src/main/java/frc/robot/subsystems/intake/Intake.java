@@ -7,22 +7,21 @@ import org.littletonrobotics.junction.Logger;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Intake extends SubsystemBase{
-
     private final IntakeIO io;
-    private final IntakeInputsAutoLogged IntakeInputs;
+    private final IntakeInputsAutoLogged inputs;
 
-    private WantedState wantedState = WantedState.IDLE;
+    private IntakeWantedState wantedState = IntakeWantedState.IDLE;
     private SystemState systemState = SystemState.IDLE;
 
     public Intake(IntakeIO io){
         this.io = io;
-        this.IntakeInputs = new IntakeInputsAutoLogged();
+        this.inputs = new IntakeInputsAutoLogged();
     }
 
     @Override
     public void periodic() {
-        synchronized (IntakeInputs) {
-            io.updateInputs(IntakeInputs);
+        synchronized (inputs) {
+            io.updateInputs(inputs);
             this.systemState = handleTransition();
 
             this.applyState(systemState);
@@ -32,38 +31,69 @@ public class Intake extends SubsystemBase{
         }
     }
 
-    public void applyState(SystemState state){
+    public enum IntakeWantedState {
+        IDLE,
+        RAISED,
+        EJECTING,
+        COLLECTING
+    }
+
+    public enum SystemState {
+        IDLE,
+        RAISING_PIVOT,
+        DROPING_PIVOT,
+        EJECTING,
+        COLLECTING
+    }
+
+    public void setWantedState(IntakeWantedState state) {
+        wantedState = state;
+    }
+
+    private void applyState(SystemState state){
         switch (state) {
             case IDLE:
-                io.setPivotSetpoint(kPivotUpSetpoint);
+                io.setPivotSetpoint(inputs.currentPivotDegreees);
                 io.setRollerRPM(RPM.of(0));
+                break;
+
+            case DROPING_PIVOT:
+                io.setPivotSetpoint(kPivotDownSetpoint);
                 break;
 
             case COLLECTING:
-                io.setPivotSetpoint(kPivotDownSetpoint);
-                io.setRollerRPM(RPM.of(0));
+                io.setRollerRPM(kRollerRPM);
                 break;
 
             case EJECTING:
-                io.setPivotSetpoint(kPivotDownSetpoint);
-                io.setRollerRPM(RPM.of(0));
+                io.setRollerRPM(kRollerRPM.times(-1.0));
+                break;
+
+            case RAISING_PIVOT:
+                io.setPivotSetpoint(kPivotUpSetpoint);
                 break;
         }
     }
 
-    public enum WantedState{
-        IDLE,
-        EJECTING,
-        COLLECTING
-    }
+    private SystemState handleTransition(){
+        switch (wantedState) {
+            case COLLECTING:
+                // if (!inputs.pivotAtDownSetpoint) return SystemState.DROPING_PIVOT;
+                return SystemState.COLLECTING;
 
-    public enum SystemState{
-        IDLE,
-        EJECTING,
-        COLLECTING
-    }
+            case EJECTING:
+                if (!inputs.pivotAtDownSetpoint) return SystemState.DROPING_PIVOT;
+                return SystemState.EJECTING;
 
-    public SystemState handleTransition(){
-        return SystemState.valueOf(wantedState.name());
+            case RAISED:
+                if (!inputs.pivotAtUpSetpoint) return SystemState.RAISING_PIVOT;
+                return SystemState.IDLE;
+
+            case IDLE:
+                return SystemState.IDLE;
+
+            default:
+                return SystemState.IDLE;
+        }
     }
 }

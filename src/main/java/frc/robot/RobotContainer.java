@@ -1,7 +1,10 @@
 package frc.robot;
 
+import edu.wpi.first.wpilibj2.command.Commands;
 import frc.lib.joysticks.XboxDriver;
 import frc.lib.joysticks.XboxOperator;
+import frc.robot.subsystems.SuperStructure;
+import frc.robot.subsystems.SuperStructure.SuperStructureWantedState;
 import frc.robot.subsystems.drive.TankDrive;
 import frc.robot.subsystems.drive.TankDriveSparkIO;
 import frc.robot.subsystems.intake.Intake;
@@ -9,12 +12,14 @@ import frc.robot.subsystems.intake.IntakeSparkIO;
 import frc.robot.subsystems.shooter.Shooter;
 import frc.robot.subsystems.shooter.ShooterSparkIO;
 
-class RobotContainer {
+public class RobotContainer {
     private final XboxDriver driver;
     private final XboxOperator operator;
 
     private final Shooter shooter;
     private final ShooterSparkIO shooterIO;
+
+    private final SuperStructure superStructure;
 
     private final Intake intake;
     private final IntakeSparkIO intakeIO;
@@ -22,14 +27,7 @@ class RobotContainer {
     private final TankDrive tankDrive;
     private final TankDriveSparkIO tankDriveIO;
 
-    private static RobotContainer mInstance;
-
-    public static RobotContainer getInstance() {
-        if (mInstance == null) mInstance = new RobotContainer();
-        return mInstance;
-    }
-
-    private RobotContainer() {
+    public RobotContainer() {
         driver = new XboxDriver();
         operator = new XboxOperator();
 
@@ -42,22 +40,22 @@ class RobotContainer {
         tankDriveIO = new TankDriveSparkIO();
         tankDrive = new TankDrive(tankDriveIO);
 
-        setupDefaultCommands();
+        superStructure = new SuperStructure(shooter, intake);
+        setupCommands();
     }
 
-    public Shooter getShooterInstance() {
-        return shooter;
-    }
+    private void setupCommands() {
+        tankDrive.setDefaultCommand(tankDrive.drive(
+            () -> driver.getLeftY(),
+            () -> driver.getRightX(),
+            () -> driver.getUseSlowGear(),
+            () -> driver.getUseFastGear()));
 
-    public Intake getIntakeInstance() {
-        return intake;
-    }
+        operator.a().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.SCORING), superStructure))
+                    .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
 
-    public TankDrive getTankDriveInstance() {
-        return tankDrive;
-    }
+        operator.x().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.INTAKING), superStructure))
+                    .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
 
-    private void setupDefaultCommands() {
-        tankDrive.setDefaultCommand(tankDrive.drive(driver.getLeftY(), driver.getRightX(), driver.getUseSlowGear(), driver.getUseFastGear()));
     }
 }

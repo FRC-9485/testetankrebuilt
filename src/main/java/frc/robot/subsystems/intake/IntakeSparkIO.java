@@ -9,12 +9,14 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import frc.lib.motors.rev.SparkMaxMotor;
+import frc.lib.motors.rev.SparkIO.Motor;
 
 public class IntakeSparkIO implements IntakeIO {
     private SparkMaxMotor pivot = new SparkMaxMotor(kPivotID, "Pivot");
     private SparkMaxMotor roller = new SparkMaxMotor(kRollerID, "Roller");
 
     public IntakeSparkIO() {
+        pivot.resetConfigToDefault(Motor.NEO_1);
         pivot.setInverted(kPivotInverted);
         pivot.setIdleMode(kPivotIdleMode);
         pivot.setCurrentLimit(kPivotMaxCurrent);
@@ -23,6 +25,7 @@ public class IntakeSparkIO implements IntakeIO {
         pivot.setClosedLoopControlConstants(kPivotConstants);
         pivot.burnFlash();
 
+        roller.resetConfigToDefault(Motor.NEO_1);
         roller.setInverted(kRollerInverted);
         roller.setIdleMode(kRollerIdleMode);
         roller.setCurrentLimit(kRollerMaxCurrent);
@@ -36,12 +39,15 @@ public class IntakeSparkIO implements IntakeIO {
 
     @Override
     public void setRollerRPM(AngularVelocity rpm) {
-        roller.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        // roller.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
+        roller.setSpeed(kRollerRPM.in(RPM));
     }
 
     @Override
     public void updateInputs(IntakeInputsAutoLogged inputs) {
         inputs.pivotAtSetpoint = pivot.atSetpoint();
+        inputs.pivotAtUpSetpoint = pivot.getPosition() == kPivotUpSetpoint.in(Degrees);
+        inputs.pivotAtDownSetpoint = pivot.getPosition() == kPivotDownSetpoint.in(Degrees);
         inputs.currentRollerRPM = RPM.of(pivot.getRPM());
         inputs.currentPivotDegreees = Degrees.of(pivot.getPosition());
     }

@@ -121,6 +121,7 @@ public class SparkMaxBrushed implements SparkIO{
 
   @Override
   public void followMotor(int id) {
+    if (id == 0) config.disableFollowerMode();
     config.follow(id);
   }
 
@@ -152,7 +153,7 @@ public class SparkMaxBrushed implements SparkIO{
 
   @Override
   public void setInverted(boolean invert) {
-      config.inverted(true);
+      config.inverted(invert);
       this.inverted = invert;
   }
 

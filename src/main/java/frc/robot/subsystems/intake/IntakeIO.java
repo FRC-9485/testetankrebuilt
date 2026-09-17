@@ -12,6 +12,8 @@ public interface IntakeIO {
     @AutoLog
     public class IntakeInputs {
         public boolean pivotAtSetpoint = false;
+        public boolean pivotAtUpSetpoint = false;
+        public boolean pivotAtDownSetpoint = false;
         public Angle currentPivotDegreees = Degrees.of(0);
         public AngularVelocity currentRollerRPM = RPM.of(0);
     }

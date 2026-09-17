@@ -7,8 +7,10 @@ import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.NT4Publisher;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 
+
 import edu.wpi.first.net.WebServer;
 import edu.wpi.first.wpilibj.Filesystem;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
 
 public class Robot extends LoggedRobot {
@@ -21,10 +23,13 @@ public class Robot extends LoggedRobot {
     }
 
     WebServer.start(5800, Filesystem.getDeployDirectory().getPath());
+
+    new RobotContainer();
   }
 
   @Override
   public void robotPeriodic() {
+    CommandScheduler.getInstance().run();
   }
 
   @Override
@@ -39,5 +44,6 @@ public class Robot extends LoggedRobot {
   }
 
   @Override
-  public void teleopPeriodic() {}
+  public void teleopPeriodic() {
+  }
 }

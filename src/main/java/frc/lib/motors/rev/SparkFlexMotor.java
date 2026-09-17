@@ -127,6 +127,7 @@ public class SparkFlexMotor implements SparkIO {
 
   @Override
   public void followMotor(int id) {
+      if (id == 0) config.disableFollowerMode();
       config.follow(id);
   }
 
