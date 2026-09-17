@@ -32,4 +32,14 @@ public class XboxOperator implements OperatorJoystick {
     public Trigger y() {
         return new Trigger(() -> controller.getYButton());
     }
+
+    @Override
+    public Trigger rb() {
+        return new Trigger(() -> controller.getRightBumperButton());
+    }
+
+    @Override
+    public Trigger lb() {
+        return new Trigger(() -> controller.getLeftBumperButton());
+    }
 }

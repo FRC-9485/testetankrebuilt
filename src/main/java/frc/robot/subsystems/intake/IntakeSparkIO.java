@@ -40,7 +40,7 @@ public class IntakeSparkIO implements IntakeIO {
     @Override
     public void setRollerRPM(AngularVelocity rpm) {
         // roller.setSetpoint(rpm.in(RPM), ControlType.kVelocity);
-        roller.setSpeed(kRollerRPM.in(RPM));
+        roller.setSpeed(rpm.in(RPM));
     }
 
     @Override

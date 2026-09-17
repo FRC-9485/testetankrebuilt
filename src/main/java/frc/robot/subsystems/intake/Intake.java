@@ -10,8 +10,8 @@ public class Intake extends SubsystemBase{
     private final IntakeIO io;
     private final IntakeInputsAutoLogged inputs;
 
-    private IntakeWantedState wantedState = IntakeWantedState.IDLE;
     private SystemState systemState = SystemState.IDLE;
+    private IntakeWantedState wantedState = IntakeWantedState.IDLE;
 
     public Intake(IntakeIO io){
         this.io = io;
@@ -22,10 +22,11 @@ public class Intake extends SubsystemBase{
     public void periodic() {
         synchronized (inputs) {
             io.updateInputs(inputs);
-            this.systemState = handleTransition();
+            systemState = handleTransition();
+            applyState(systemState);
 
-            this.applyState(systemState);
-
+            System.out.println("Wanted state: " + wantedState);
+            System.out.println("System State: " + systemState);
             Logger.recordOutput(kLogPath + "WantedState", wantedState);
             Logger.recordOutput(kLogPath + "systemState", systemState);
         }
@@ -75,7 +76,7 @@ public class Intake extends SubsystemBase{
         }
     }
 
-    private SystemState handleTransition(){
+    private SystemState handleTransition() {
         switch (wantedState) {
             case COLLECTING:
                 // if (!inputs.pivotAtDownSetpoint) return SystemState.DROPING_PIVOT;

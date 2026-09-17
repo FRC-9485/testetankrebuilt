@@ -7,4 +7,7 @@ public interface OperatorJoystick {
     public Trigger b();
     public Trigger x();
     public Trigger y();
+
+    public Trigger rb();
+    public Trigger lb();
 }

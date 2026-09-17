@@ -51,11 +51,10 @@ public class RobotContainer {
             () -> driver.getUseSlowGear(),
             () -> driver.getUseFastGear()));
 
-        operator.a().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.SCORING), superStructure))
+        operator.lb().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.INTAKING), superStructure))
                     .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
 
-        operator.x().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.INTAKING), superStructure))
-                    .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
-
+        operator.rb().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.SCORING), superStructure))
+                .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
     }
 }
