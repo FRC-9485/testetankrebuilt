@@ -56,5 +56,8 @@ public class RobotContainer {
 
         operator.rb().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.SCORING), superStructure))
                 .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
+
+        operator.rb().and(operator.lb()).onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.SCORING_AND_INTAKING), superStructure))
+                                        .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
     }
 }

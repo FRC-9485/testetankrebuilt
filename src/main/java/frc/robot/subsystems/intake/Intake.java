@@ -25,8 +25,6 @@ public class Intake extends SubsystemBase{
             systemState = handleTransition();
             applyState(systemState);
 
-            System.out.println("Wanted state: " + wantedState);
-            System.out.println("System State: " + systemState);
             Logger.recordOutput(kLogPath + "WantedState", wantedState);
             Logger.recordOutput(kLogPath + "systemState", systemState);
         }
