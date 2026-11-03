@@ -21,5 +21,7 @@ public interface IntakeIO {
     public void setPivotSetpoint(Angle angle);
     public void setRollerRPM(AngularVelocity rpm);
 
+    public double getDeegres();
+
     public void updateInputs(IntakeInputsAutoLogged inputs);
 }

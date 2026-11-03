@@ -9,16 +9,12 @@ public interface ShooterIO {
     @AutoLog
     public static class ShooterInputs {
         public AngularVelocity currentFlyheelRPM = RPM.of(0);
-        public AngularVelocity currentBackspinRPM = RPM.of(0);
         public AngularVelocity currentConveyorSpeed = RPM.of(0);
         public boolean flywheelAtSetpoint = false;
-        public boolean conveyorAtSetpoint = false;
-        public boolean backspinAtSetpoint = false;
     }
 
     public void setDesiredFlywheelRPM(AngularVelocity rpm);
-    public void setDesiredConveyorRPM(AngularVelocity rpm);
-    public void setDesiredBackspinRPM(AngularVelocity rpm);
+    public void setDesiredConveyorSpeed(double speed);
 
     public void updateInputs(ShooterInputsAutoLogged inputs);
 }

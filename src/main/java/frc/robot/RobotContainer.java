@@ -46,8 +46,8 @@ public class RobotContainer {
 
     private void setupCommands() {
         tankDrive.setDefaultCommand(tankDrive.drive(
-            () -> driver.getLeftY(),
             () -> driver.getRightX(),
+            () -> driver.getLeftY(),
             () -> driver.getUseSlowGear(),
             () -> driver.getUseFastGear()));
 
@@ -59,5 +59,7 @@ public class RobotContainer {
 
         operator.rb().and(operator.lb()).onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.SCORING_AND_INTAKING), superStructure))
                                         .onFalse(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.IDLE), superStructure));
+
+        operator.a().onTrue(Commands.runOnce(() -> superStructure.setWantedState(SuperStructureWantedState.OFF), superStructure));
     }
 }

@@ -50,30 +50,26 @@ public class Shooter extends SubsystemBase {
     private void applyState() {
         switch (currentState) {
             case ACCELERATING_SHOOTER:
-                io.setDesiredBackspinRPM(kConveyorRPM);
                 io.setDesiredFlywheelRPM(kFlywheelRPM);
                 break;
 
             case ACCELERATING_CONVEYOR:
-                io.setDesiredConveyorRPM(kConveyorRPM);
+                io.setDesiredConveyorSpeed(kConveyorSpeed);
                 break;
 
             case SHOOTING:
                 io.setDesiredFlywheelRPM(kFlywheelRPM);
-                io.setDesiredBackspinRPM(kBackspinRPM);
-                io.setDesiredConveyorRPM(kConveyorRPM);
+                io.setDesiredConveyorSpeed(kConveyorSpeed);
                 break;
 
             case IDLE:
                 io.setDesiredFlywheelRPM(RPM.of(0));
-                io.setDesiredConveyorRPM(RPM.of(0));
-                io.setDesiredBackspinRPM(RPM.of(0));
+                io.setDesiredConveyorSpeed(0);
                 break;
 
             default:
                 io.setDesiredFlywheelRPM(RPM.of(0));
-                io.setDesiredConveyorRPM(RPM.of(0));
-                io.setDesiredBackspinRPM(RPM.of(0));
+                io.setDesiredConveyorSpeed(0);
                 break;
         }
     }
@@ -81,9 +77,8 @@ public class Shooter extends SubsystemBase {
     private SystemState handleStateTransition() {
         switch(wantedState) {
             case SHOOTING:
-                if (!inputs.flywheelAtSetpoint && !inputs.backspinAtSetpoint) return SystemState.SHOOTING;
-                // if (!inputs.conveyorAtSetpoint) return SystemState.ACCELERATING_CONVEYOR;
-                // return SystemState.SHOOTING;
+                // if (!inputs.flywheelAtSetpoint) return SystemState.ACCELERATING_SHOOTER;
+                return SystemState.SHOOTING;
 
             case IDLE:
                 return SystemState.IDLE;

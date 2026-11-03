@@ -1,9 +1,12 @@
 package frc.robot.subsystems.intake;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.RPM;
 import static frc.robot.subsystems.intake.IntakeConstants.*;
 
 import org.littletonrobotics.junction.Logger;
+
+
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Intake extends SubsystemBase{
@@ -22,6 +25,7 @@ public class Intake extends SubsystemBase{
     public void periodic() {
         synchronized (inputs) {
             io.updateInputs(inputs);
+            System.out.println("intake encoder: " + io.getDeegres());
             systemState = handleTransition();
             applyState(systemState);
 
@@ -52,7 +56,7 @@ public class Intake extends SubsystemBase{
     private void applyState(SystemState state){
         switch (state) {
             case IDLE:
-                io.setPivotSetpoint(inputs.currentPivotDegreees);
+                io.setPivotSetpoint(Degrees.of(io.getDeegres()));
                 io.setRollerRPM(RPM.of(0));
                 break;
 
@@ -61,6 +65,7 @@ public class Intake extends SubsystemBase{
                 break;
 
             case COLLECTING:
+                io.setPivotSetpoint(kPivotDownSetpoint);
                 io.setRollerRPM(kRollerRPM);
                 break;
 
@@ -77,7 +82,7 @@ public class Intake extends SubsystemBase{
     private SystemState handleTransition() {
         switch (wantedState) {
             case COLLECTING:
-                // if (!inputs.pivotAtDownSetpoint) return SystemState.DROPING_PIVOT;
+                if (!inputs.pivotAtDownSetpoint) return SystemState.DROPING_PIVOT;
                 return SystemState.COLLECTING;
 
             case EJECTING:

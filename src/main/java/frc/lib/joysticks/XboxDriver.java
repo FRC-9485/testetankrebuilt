@@ -19,6 +19,16 @@ public class XboxDriver implements DriverJoystick {
     }
 
     @Override
+    public double getLeftX() {
+        return MathUtil.applyDeadband(controller.getLeftX(), kControllerDeadband);
+    }
+
+    @Override
+    public double getRightY() {
+        return MathUtil.applyDeadband(controller.getRightY(), kControllerDeadband);
+    }
+
+    @Override
     public double getRightX() {
         return MathUtil.applyDeadband(controller.getRightX(), kControllerDeadband);
     }

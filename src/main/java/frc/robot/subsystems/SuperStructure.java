@@ -22,14 +22,16 @@ public class SuperStructure extends SubsystemBase {
         SCORING,
         INTAKING,
         SCORING_AND_INTAKING,
-        IDLE
+        IDLE,
+        OFF
     }
 
     public enum SystemState {
         SCORING,
         INTAKING,
         SCORING_AND_INTAKING,
-        IDLE
+        IDLE,
+        OFF
     }
 
     @Override
@@ -55,6 +57,9 @@ public class SuperStructure extends SubsystemBase {
 
             case SCORING_AND_INTAKING:
                 return SystemState.SCORING_AND_INTAKING;
+
+            case OFF:
+                return SystemState.OFF;
 
             default:
                 return SystemState.IDLE;
@@ -82,6 +87,10 @@ public class SuperStructure extends SubsystemBase {
                 shooter.setWantedState(ShooterWantedState.SHOOTING);
                 intake.setWantedState(IntakeWantedState.COLLECTING);
                 break;
+
+            case OFF:
+                shooter.setWantedState(ShooterWantedState.IDLE);
+                intake.setWantedState(IntakeWantedState.RAISED);
 
             default:
                 break;
