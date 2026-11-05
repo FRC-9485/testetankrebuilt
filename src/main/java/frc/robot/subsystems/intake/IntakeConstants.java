@@ -16,8 +16,8 @@ public class IntakeConstants {
     public static final int kPivotMaxCurrent = 40;
     public static final boolean kPivotInverted = false;
     public static final IdleMode kPivotIdleMode = IdleMode.kBrake;
-    public static final Angle kPivotUpSetpoint = Degrees.of(0.1);
-    public static final Angle kPivotDownSetpoint = Degrees.of(7.78);
+    public static final Angle kPivotUpSetpoint = Degrees.of(-8.38);
+    public static final Angle kPivotDownSetpoint = Degrees.of(-1.3);
 
     public static final int kRollerID = 9;
     public static final int kRollerMaxCurrent = 30;

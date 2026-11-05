@@ -68,6 +68,11 @@ public class SparkMaxBrushed implements SparkIO{
   }
 
   @Override
+  public void stop() {
+      motor.stopMotor();
+  }
+
+  @Override
   public void setSpeed(double speeds) {
     if (speeds != speed) {
       motor.set(speeds);
@@ -95,9 +100,7 @@ public class SparkMaxBrushed implements SparkIO{
 
   @Override
   public void setSetpoint(double setpoint, ControlType ctrl) {
-    if (setpoint != getPosition()) {
-      motor.getClosedLoopController().setSetpoint(setpoint, ctrl);
-    }
+    motor.getClosedLoopController().setSetpoint(setpoint, ctrl);
   }
 
   @Override

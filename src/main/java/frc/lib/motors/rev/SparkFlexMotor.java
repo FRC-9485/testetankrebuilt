@@ -70,6 +70,11 @@ public class SparkFlexMotor implements SparkIO {
   }
 
   @Override
+  public void stop() {
+      motor.stopMotor();
+  }
+
+  @Override
   public void setSpeed(double speeds) {
     if (speeds != speed) {
       motor.set(speeds);
@@ -97,9 +102,7 @@ public class SparkFlexMotor implements SparkIO {
 
   @Override
   public void setSetpoint(double setpoint, ControlType ctrl) {
-    if (setpoint != getRPM()) {
-      getClosedLoopController().setSetpoint(setpoint, ctrl);
-    }
+    getClosedLoopController().setSetpoint(setpoint, ctrl);
   }
 
   public void setRPM(double RPM){

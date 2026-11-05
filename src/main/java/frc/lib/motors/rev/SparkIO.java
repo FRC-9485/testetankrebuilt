@@ -39,6 +39,8 @@ public interface SparkIO {
 
     final int maximumRetries = 5;
 
+    public void stop();
+
     public void setSpeed(double speeds);
     public void setSetpoint(double setpoint, ControlType ctrl);
     public void setPorcentage(double porcentage);

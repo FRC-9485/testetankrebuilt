@@ -25,7 +25,6 @@ public class Intake extends SubsystemBase{
     public void periodic() {
         synchronized (inputs) {
             io.updateInputs(inputs);
-            System.out.println("intake encoder: " + io.getDeegres());
             systemState = handleTransition();
             applyState(systemState);
 

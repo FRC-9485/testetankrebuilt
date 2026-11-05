@@ -8,6 +8,7 @@ import com.revrobotics.spark.SparkBase.ControlType;
 
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.lib.motors.rev.SparkMaxMotor;
 import frc.lib.motors.rev.SparkIO.Motor;
 import frc.lib.utils.MathUtils;
@@ -53,10 +54,14 @@ public class IntakeSparkIO implements IntakeIO {
                                                        kPivotDownSetpoint.in(Degrees) - 0.1);
         inputs.currentRollerRPM = RPM.of(pivot.getRPM());
         inputs.currentPivotDegreees = Degrees.of(pivot.getPosition());
+
+        SmartDashboard.putBoolean("down", inputs.pivotAtDownSetpoint);
+        SmartDashboard.putBoolean("up", inputs.pivotAtUpSetpoint);
+        SmartDashboard.putNumber("intake encoder", pivot.getPosition());
     }
 
     @Override
     public double getDeegres(){
-        return pivot.getEncoder().getPosition();
+        return pivot.getPosition();
     }
 }
