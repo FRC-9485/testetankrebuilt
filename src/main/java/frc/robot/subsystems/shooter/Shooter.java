@@ -51,6 +51,7 @@ public class Shooter extends SubsystemBase {
             case ACCELERATING_SHOOTER:
                 io.setDesiredBackspinRPM(kBackSpinRPM);
                 io.setDesiredFlywheelRPM(kFlywheelRPM);
+                io.setDesiredConveyorSpeed(kConveyorSpeed);
                 break;
 
             case SHOOTING:

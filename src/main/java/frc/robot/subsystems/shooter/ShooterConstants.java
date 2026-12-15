@@ -14,13 +14,13 @@ public class ShooterConstants {
     public static final int kFlywheelMaxCurrent = 40;
     public static final boolean kFlywheelInverted = false;
     public static final IdleMode kFlywheelIdleMode = IdleMode.kBrake;
-    public static final AngularVelocity kFlywheelRPM = RPM.of(1500);
+    public static final AngularVelocity kFlywheelRPM = RPM.of(3900);
 
     public static final int kBackSpinCanID = 15;
     public static final int kBackSpinMaxCurrent = 40;
     public static final boolean kBackSpinInverted = false;
     public static final IdleMode kBackSpinIdleMode = IdleMode.kBrake;
-    public static final AngularVelocity kBackSpinRPM = RPM.of(1500);
+    public static final AngularVelocity kBackSpinRPM = RPM.of(3900);
 
     public static final int kConveyorCanID = 5;
     public static final int kConveyorMaxCurrent = 40;

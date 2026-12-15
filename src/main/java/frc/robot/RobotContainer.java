@@ -46,7 +46,7 @@ public class RobotContainer {
 
     private void setupCommands() {
         tankDrive.setDefaultCommand(tankDrive.drive(
-            () -> driver.getRightX(),
+            () -> driver.getRightX() * 0.5,
             () -> driver.getLeftY(),
             () -> driver.getUseSlowGear(),
             () -> driver.getUseFastGear()));
